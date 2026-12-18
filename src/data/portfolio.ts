@@ -39,7 +39,7 @@ export const PROFILE = {
   avatarPath: "/avatar.png",
   rotatingWords: ["solve", "build", "break", "ship"],
   heroSubtitle:
-    "CS-adjacent student at CIT Chennai, into algorithms, IoT, and AI. Looking for internships and collabs.",
+    "AI & Data Science student at CIT Chennai. I love algorithms, IoT, and building things that actually work. Looking for internships and collabs.",
   location: "Chennai, India",
   email: "d.tharundev@gmail.com",
   resumePath: "/resume.pdf",

@@ -51,7 +51,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${bricolage.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body className="min-h-full bg-[#F4F4F4] text-[#0F172A] transition-colors duration-200 dark:bg-[#0F172A] dark:text-[#F4F4F4]">
+      <body className="min-h-full bg-[#FAFAF7] text-[#0F172A] transition-colors duration-200 dark:bg-[#0F172A] dark:text-[#F4F4F4]">
         {children}
       </body>
     </html>

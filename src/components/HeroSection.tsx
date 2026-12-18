@@ -35,26 +35,26 @@ export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className="flex flex-col-reverse items-start justify-between gap-8 md:flex-row md:items-center"
+        className="flex flex-col items-stretch justify-between gap-8 md:flex-row md:items-center md:gap-10"
       >
-        {/* Left: Main greeting, rotating verb, buttons, and social links */}
-        <div className="max-w-2xl space-y-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#64748B] dark:text-[#94A3B8]">
+        {/* Left: Main greeting, 2-line desktop heading, CTAs, and icon-only social buttons */}
+        <div className="min-w-0 flex-1 space-y-5">
+          <p className="font-mono text-xs font-medium uppercase tracking-widest text-[#475569] dark:text-[#94A3B8]">
             {PROFILE.location} · CIT Chennai
           </p>
 
-          <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-[#0F172A] sm:text-5xl lg:text-6xl dark:text-[#F4F4F4]">
+          <h1 className="font-display text-3xl font-bold leading-[1.14] tracking-tight text-[#0F172A] sm:text-4xl lg:text-[2.75rem] dark:text-[#F4F4F4]">
             Hey, I&apos;m {PROFILE.firstName} 👋
-            <span className="mt-2 block">
+            <span className="mt-1.5 block">
               I{" "}
-              <span className="inline-block text-[#0E7490] dark:text-[#22D3EE]">
+              <span className="inline-block min-w-[4.4ch] text-center text-[#0E7490] dark:text-[#22D3EE]">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={activeWord}
-                    initial={{ opacity: 0, y: 8 }}
+                    initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.22 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2 }}
                     className="inline-block"
                   >
                     {activeWord}
@@ -65,7 +65,7 @@ export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
             </span>
           </h1>
 
-          <p className="text-base leading-relaxed text-[#475569] sm:text-lg dark:text-[#CBD5E1]">
+          <p className="max-w-xl text-base leading-relaxed text-[#475569] sm:text-[17px] dark:text-[#CBD5E1]">
             {PROFILE.heroSubtitle}
           </p>
 
@@ -109,60 +109,93 @@ export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
             </button>
           </div>
 
-          {/* Social links */}
-          <div className="flex items-center gap-3 pt-1">
+          {/* Icon-only social links with tooltips */}
+          <div className="flex items-center gap-2.5 pt-1">
             <a
               href={PROFILE.links.github}
               target="_blank"
               rel="noopener noreferrer"
+              title="GitHub"
               aria-label="GitHub"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#475569] transition-colors hover:text-[#0F172A] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#CBD5E1] dark:hover:text-[#22D3EE]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#475569] transition-colors hover:border-[#CBD5E1] hover:text-[#0F172A] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#CBD5E1] dark:hover:border-[#22D3EE]/50 dark:hover:text-[#22D3EE]"
             >
-              <GithubIcon className="h-3.5 w-3.5" />
-              GitHub
+              <GithubIcon className="h-4 w-4" />
             </a>
 
             <a
               href={PROFILE.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
+              title="LinkedIn"
               aria-label="LinkedIn"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#475569] transition-colors hover:text-[#0F172A] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#CBD5E1] dark:hover:text-[#22D3EE]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#475569] transition-colors hover:border-[#CBD5E1] hover:text-[#0F172A] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#CBD5E1] dark:hover:border-[#22D3EE]/50 dark:hover:text-[#22D3EE]"
             >
-              <LinkedinIcon className="h-3.5 w-3.5" />
-              LinkedIn
+              <LinkedinIcon className="h-4 w-4" />
             </a>
 
             <a
               href={PROFILE.links.leetcode}
               target="_blank"
               rel="noopener noreferrer"
+              title="LeetCode"
               aria-label="LeetCode"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#475569] transition-colors hover:text-[#0F172A] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#CBD5E1] dark:hover:text-[#22D3EE]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#475569] transition-colors hover:border-[#CBD5E1] hover:text-[#0F172A] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#CBD5E1] dark:hover:border-[#22D3EE]/50 dark:hover:text-[#22D3EE]"
             >
-              <Code2 className="h-3.5 w-3.5" />
-              LeetCode
+              <Code2 className="h-4 w-4" />
             </a>
           </div>
         </div>
 
-        {/* Right: Clean photo / avatar slot (shows initials fallback until /public/avatar.jpg is added) */}
-        <div className="shrink-0">
-          <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-[20px] border border-[#E2E8F0] bg-white shadow-[0_4px_20px_rgba(15,23,42,0.06)] sm:h-36 sm:w-36 dark:border-[#334155] dark:bg-[#1E293B]">
-            {PROFILE.avatarPath && !avatarFailed ? (
-              <Image
-                src={PROFILE.avatarPath}
-                alt={PROFILE.name}
-                width={144}
-                height={144}
-                className="h-full w-full object-cover"
-                onError={() => setAvatarFailed(true)}
-              />
-            ) : (
-              <span className="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#22D3EE]">
-                TD
-              </span>
-            )}
+        {/* Right (stacks below text on mobile): Vertically centered profile card with 3 quick stats */}
+        <div className="w-full shrink-0 md:w-72">
+          <div className="flex flex-col items-center justify-center rounded-[20px] border border-[#E2E8F0] bg-white p-6 text-center shadow-[0_4px_20px_rgba(15,23,42,0.05)] dark:border-[#334155] dark:bg-[#1E293B]">
+            <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#0F172A] dark:border-[#334155]">
+              {PROFILE.avatarPath && !avatarFailed ? (
+                <Image
+                  src={PROFILE.avatarPath}
+                  alt={PROFILE.name}
+                  width={96}
+                  height={96}
+                  className="h-full w-full object-cover"
+                  onError={() => setAvatarFailed(true)}
+                />
+              ) : (
+                <span className="font-display text-2xl font-bold tracking-tight text-white dark:text-[#22D3EE]">
+                  TD
+                </span>
+              )}
+            </div>
+
+            <p className="mt-4 font-display text-base font-semibold text-[#0F172A] dark:text-[#F4F4F4]">
+              {PROFILE.name}
+            </p>
+
+            <div className="mt-3 grid w-full grid-cols-3 gap-2 border-t border-[#F1F5F9] pt-3.5 dark:border-[#334155]">
+              <div>
+                <p className="font-display text-sm font-bold text-[#0F172A] dark:text-[#F4F4F4]">
+                  2,064
+                </p>
+                <p className="font-mono text-[10px] text-[#475569] dark:text-[#94A3B8]">
+                  LeetCode
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-sm font-bold text-[#0E7490] dark:text-[#22D3EE]">
+                  Top 1.89%
+                </p>
+                <p className="font-mono text-[10px] text-[#475569] dark:text-[#94A3B8]">
+                  Global
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-sm font-bold text-[#0F172A] dark:text-[#F4F4F4]">
+                  50+ days
+                </p>
+                <p className="font-mono text-[10px] text-[#475569] dark:text-[#94A3B8]">
+                  Streak
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </motion.div>
