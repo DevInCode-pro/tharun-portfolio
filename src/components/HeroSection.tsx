@@ -106,9 +106,9 @@ export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
 
             <h1
               id="hero-heading"
-              className="text-hero font-semibold text-text"
+              className="font-semibold tracking-[-0.04em] text-text"
             >
-              <span className="inline-flex flex-wrap items-center gap-x-[0.26em]">
+              <span className="inline-flex flex-nowrap items-center gap-x-[0.24em] whitespace-nowrap text-[clamp(26px,7vw,56px)] leading-[1.08]">
                 {LINE_ONE_WORDS.map((word) => (
                   <span key={word} className="inline-block overflow-hidden">
                     <motion.span
@@ -123,7 +123,7 @@ export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
                 <motion.span
                   aria-hidden="true"
                   variants={reduceMotion ? undefined : heroWordReveal}
-                  className="inline-flex h-4 w-4 items-center justify-center align-middle"
+                  className="inline-flex h-4 w-4 shrink-0 items-center justify-center align-middle"
                 >
                   <span className="relative flex h-3 w-3">
                     {!reduceMotion && (
@@ -134,7 +134,7 @@ export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
                 </motion.span>
               </span>
 
-              <span className="mt-2 block text-display font-semibold text-text">
+              <span className="mt-2 block text-28 font-semibold tracking-[-0.02em] text-text md:text-40">
                 I{" "}
                 <span className="inline-block min-w-[4.4ch] text-center text-accent">
                   <AnimatePresence mode="wait">
