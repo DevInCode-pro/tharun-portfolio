@@ -2,81 +2,137 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { ArrowUpRight, ImageIcon } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Code2, Cpu, Radio } from "lucide-react";
 import { PROJECTS, ProjectItem } from "@/data/portfolio";
+import {
+  DEFAULT_VIEWPORT,
+  revealUp,
+  staggerContainer,
+} from "@/lib/motion";
 
-function ProjectCard({ project, index }: { project: ProjectItem; index: number }) {
+// Designed placeholder panel for projects without an uploaded photo yet.
+function ProjectPlaceholder({ project }: { project: ProjectItem }) {
+  const Icon =
+    project.id === "leetcode-journey"
+      ? Code2
+      : project.id === "manhole-tilt-detection"
+      ? Radio
+      : Cpu;
+
+  return (
+    <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-surface-2 p-8 text-center">
+      {/* Faint grid backdrop */}
+      <div
+        aria-hidden="true"
+        className="hero-grid-bg pointer-events-none absolute inset-0 opacity-80"
+      />
+      {/* Soft accent glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute h-40 w-40 rounded-pill bg-accent-soft blur-2xl"
+      />
+      <div className="relative z-10 flex flex-col items-center gap-3">
+        <div className="flex h-12 w-12 items-center justify-center rounded-card border border-border bg-surface text-accent card-depth">
+          <Icon className="h-5 w-5" strokeWidth={1.5} />
+        </div>
+        <span className="font-mono text-12 uppercase tracking-[0.08em] text-text-3">
+          {project.status}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function ProjectSplitRow({
+  project,
+  index,
+}: {
+  project: ProjectItem;
+  index: number;
+}) {
+  const reduceMotion = useReducedMotion();
   const [imageMissing, setImageMissing] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const flipDesktop = index % 2 === 1;
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.35, delay: index * 0.06 }}
-      className="flex flex-col overflow-hidden rounded-[20px] border border-[#E2E8F0] bg-white shadow-[0_2px_14px_rgba(15,23,42,0.04)] transition-transform duration-200 hover:-translate-y-1 dark:border-[#334155] dark:bg-[#1E293B]"
+      variants={reduceMotion ? undefined : revealUp}
+      className="grid grid-cols-4 items-center gap-6 rounded-panel border border-border bg-surface p-4 card-depth transition-colors duration-ui ease-standard hover:border-border-strong md:p-6 lg:grid-cols-12 lg:gap-12 lg:p-8"
     >
-      {/* Real image slot — shows a clean visual placeholder until a photo/screenshot is uploaded */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E2E8F0] bg-[#EAEAEA] dark:border-[#334155] dark:bg-[#0F172A]/60">
+      {/* Consistent 16:10 media slot (always first on mobile, alternating on desktop) */}
+      <div
+        className={`relative col-span-4 aspect-[16/10] w-full overflow-hidden rounded-card border border-border bg-surface-2 lg:col-span-6 ${
+          flipDesktop ? "lg:order-2" : "lg:order-1"
+        }`}
+      >
         {project.imagePath && !imageMissing ? (
-          <Image
-            src={project.imagePath}
-            alt={project.imageAlt}
-            fill
-            className="object-cover"
-            onError={() => setImageMissing(true)}
-          />
+          <>
+            {!imageLoaded && (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 animate-pulse bg-surface-2"
+              />
+            )}
+            <Image
+              src={project.imagePath}
+              alt={project.imageAlt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 560px"
+              className={`object-cover transition-opacity duration-ui ${
+                imageLoaded ? "opacity-100" : "opacity-0"
+              }`}
+              onLoad={() => setImageLoaded(true)}
+              onError={() => setImageMissing(true)}
+            />
+          </>
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-6 text-center">
-            <ImageIcon className="h-7 w-7 text-[#64748B] dark:text-[#94A3B8]" />
-            <span className="font-mono text-[11px] uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
-              {project.status}
-            </span>
-          </div>
+          <ProjectPlaceholder project={project} />
         )}
       </div>
 
-      {/* Card body */}
-      <div className="flex flex-1 flex-col justify-between gap-5 p-6">
-        <div className="space-y-3">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[#0E7490] dark:text-[#22D3EE]">
-                {project.status}
-              </span>
-              <h3 className="mt-1 font-display text-xl font-bold tracking-tight text-[#0F172A] dark:text-[#F4F4F4]">
-                {project.title}
-              </h3>
-            </div>
+      {/* Text & metadata */}
+      <div
+        className={`col-span-4 flex flex-col justify-between gap-6 lg:col-span-6 ${
+          flipDesktop ? "lg:order-1" : "lg:order-2"
+        }`}
+      >
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="font-mono text-12 uppercase tracking-[0.08em] text-accent">
+              {project.status}
+            </span>
 
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#CBD5E1] px-3 py-1 text-xs font-medium text-[#0F172A] transition-colors hover:border-[#0F172A] dark:border-[#334155] dark:text-[#F4F4F4] dark:hover:border-[#22D3EE] dark:hover:text-[#22D3EE]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-pill border border-border bg-surface-2 px-4 text-14 font-medium text-text transition-all duration-micro ease-standard hover:border-border-strong active:scale-[0.98]"
               >
                 GitHub
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
               </a>
             )}
           </div>
 
-          <p className="text-sm font-medium text-[#0F172A] dark:text-[#E2E8F0]">
+          <h3 className="text-28 font-semibold tracking-[-0.02em] text-text">
+            {project.title}
+          </h3>
+
+          <p className="max-w-[65ch] text-16 font-medium text-text">
             {project.problem}
           </p>
 
-          <p className="text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-            {project.built}
-          </p>
+          <p className="max-w-[65ch] text-16 text-text-2">{project.built}</p>
         </div>
 
-        <div className="flex flex-wrap gap-2 border-t border-[#F1F5F9] pt-4 dark:border-[#334155]/70">
+        <div className="flex flex-wrap gap-2 border-t border-border pt-4">
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="rounded-full bg-[#F4F4F4] px-3 py-1 font-mono text-[11px] text-[#475569] dark:bg-[#0F172A] dark:text-[#CBD5E1]"
+              className="rounded-pill border border-border bg-surface-2 px-3 py-1 font-mono text-12 text-text-2"
             >
               {tech}
             </span>
@@ -88,25 +144,43 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
 }
 
 export function ProjectsSection() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section
       id="projects"
-      className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-16"
+      aria-labelledby="projects-heading"
+      className="mx-auto max-w-[1200px] px-5 py-24 md:px-8 lg:px-12 lg:py-40"
     >
-      <div className="mb-8 space-y-2">
-        <p className="font-mono text-xs uppercase tracking-widest text-[#64748B] dark:text-[#94A3B8]">
-          Selected work
-        </p>
-        <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F4F4F4]">
-          Projects &amp; prototypes
-        </h2>
-      </div>
+      <motion.div
+        variants={reduceMotion ? undefined : staggerContainer}
+        initial={reduceMotion ? false : "hidden"}
+        whileInView="visible"
+        viewport={DEFAULT_VIEWPORT}
+        className="space-y-12"
+      >
+        <motion.div variants={reduceMotion ? undefined : revealUp} className="space-y-3">
+          <p className="font-mono text-12 uppercase tracking-[0.08em] text-text-3">
+            Selected work
+          </p>
+          <h2
+            id="projects-heading"
+            className="text-40 font-semibold tracking-[-0.02em] text-text"
+          >
+            Projects &amp; prototypes
+          </h2>
+        </motion.div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {PROJECTS.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
-        ))}
-      </div>
+        <div className="space-y-8">
+          {PROJECTS.map((project, index) => (
+            <ProjectSplitRow
+              key={project.id}
+              project={project}
+              index={index}
+            />
+          ))}
+        </div>
+      </motion.div>
     </section>
   );
 }

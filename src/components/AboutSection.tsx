@@ -1,64 +1,112 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
-import { PROFILE } from "@/data/portfolio";
+import { motion, useReducedMotion } from "framer-motion";
+import { PROFILE, SKILLS_GROUPS } from "@/data/portfolio";
+import {
+  DEFAULT_VIEWPORT,
+  revealUp,
+  staggerContainer,
+} from "@/lib/motion";
 
-// Personal background, CIT education, CoE membership, and active learning topics.
+// Two-column desktop About layout: large personal statement left, details & skills right.
 export function AboutSection() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section
       id="about"
-      className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-16"
+      aria-labelledby="about-heading"
+      className="mx-auto max-w-[1200px] px-5 py-24 md:px-8 lg:px-12 lg:py-40"
     >
       <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.35 }}
-        className="rounded-[20px] border border-[#E2E8F0] bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.04)] sm:p-10 dark:border-[#334155] dark:bg-[#1E293B]"
+        variants={reduceMotion ? undefined : staggerContainer}
+        initial={reduceMotion ? false : "hidden"}
+        whileInView="visible"
+        viewport={DEFAULT_VIEWPORT}
+        className="grid grid-cols-4 gap-8 lg:grid-cols-12 lg:gap-12"
       >
-        <p className="font-mono text-xs uppercase tracking-widest text-[#64748B] dark:text-[#94A3B8]">
-          About
-        </p>
-        <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#F4F4F4]">
-          A bit about me
-        </h2>
+        <motion.div
+          variants={reduceMotion ? undefined : revealUp}
+          className="col-span-4 space-y-6 lg:col-span-7"
+        >
+          <p className="font-mono text-12 uppercase tracking-[0.08em] text-text-3">
+            About
+          </p>
+          <h2
+            id="about-heading"
+            className="text-40 font-semibold tracking-[-0.02em] text-text"
+          >
+            A bit about me
+          </h2>
 
-        <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="space-y-4 text-base leading-relaxed text-[#475569] lg:col-span-7 dark:text-[#CBD5E1]">
-            {PROFILE.aboutParagraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+          <div className="space-y-4">
+            {PROFILE.aboutParagraphs.map((paragraph, index) => (
+              <p
+                key={paragraph}
+                className={
+                  index === 0
+                    ? "max-w-[65ch] text-20 text-text"
+                    : "max-w-[65ch] text-16 text-text-2"
+                }
+              >
+                {paragraph}
+              </p>
             ))}
-            <p className="pt-2 text-sm font-medium text-[#0F172A] dark:text-[#F4F4F4]">
-              {PROFILE.currentlyLine}
-            </p>
           </div>
 
-          <div className="rounded-[16px] border border-[#E2E8F0] bg-[#F4F4F4] p-5 lg:col-span-5 dark:border-[#334155] dark:bg-[#0F172A]">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#0E7490] dark:text-[#22D3EE]">
+          <p className="max-w-[65ch] text-14 font-medium text-accent">
+            {PROFILE.currentlyLine}
+          </p>
+        </motion.div>
+
+        <motion.div
+          variants={reduceMotion ? undefined : revealUp}
+          className="col-span-4 space-y-6 lg:col-span-5"
+        >
+          <div className="rounded-card border border-border bg-surface p-6 card-depth">
+            <p className="font-mono text-12 uppercase tracking-[0.08em] text-text-3">
               Currently exploring
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#0F172A] dark:text-[#E2E8F0]">
+            <ul className="mt-4 space-y-3 text-16 font-medium text-text">
               {PROFILE.exploring.map((topic) => (
-                <li key={topic} className="flex items-center gap-2.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#0E7490] dark:bg-[#22D3EE]" />
+                <li key={topic} className="flex items-center gap-3">
+                  <span className="h-1.5 w-1.5 rounded-pill bg-accent" />
                   <span>{topic}</span>
                 </li>
               ))}
             </ul>
+          </div>
 
-            <div className="mt-6 border-t border-[#E2E8F0] pt-4 text-xs text-[#64748B] dark:border-[#334155] dark:text-[#94A3B8]">
-              <p className="font-medium text-[#0F172A] dark:text-[#F4F4F4]">
-                {PROFILE.education.degree}
-              </p>
-              <p className="mt-0.5">
-                {PROFILE.education.institution} · {PROFILE.education.years}
-              </p>
-              <p className="mt-0.5">{PROFILE.education.coe}</p>
+          <div className="rounded-card border border-border bg-surface p-6 card-depth">
+            <p className="font-mono text-12 uppercase tracking-[0.08em] text-text-3">
+              Tools I work with
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {SKILLS_GROUPS.flatMap((group) => group.items).map((skill) => (
+                <span
+                  key={skill}
+                  className="rounded-pill border border-border bg-surface-2 px-4 py-1 text-14 font-medium text-text"
+                >
+                  {skill}
+                </span>
+              ))}
             </div>
           </div>
-        </div>
+
+          <div className="rounded-card border border-border bg-surface p-6 card-depth">
+            <p className="font-mono text-12 uppercase tracking-[0.08em] text-text-3">
+              Education
+            </p>
+            <p className="mt-3 text-16 font-semibold text-text">
+              {PROFILE.education.degree}
+            </p>
+            <p className="mt-1 text-14 text-text-2">
+              {PROFILE.education.institution} · {PROFILE.education.years}
+            </p>
+            <p className="mt-1 text-14 text-text-3">{PROFILE.education.coe}</p>
+          </div>
+        </motion.div>
       </motion.div>
     </section>
   );

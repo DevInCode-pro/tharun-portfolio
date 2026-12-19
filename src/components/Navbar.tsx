@@ -1,69 +1,128 @@
 "use client";
 
-import React, { useEffect } from "react";
-import { Moon, Sun } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { Command, Moon, Sun } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
-// Minimal top navigation bar with a Light/Dark theme toggle (Light is default).
-export function Navbar() {
+export interface NavSection {
+  id: string;
+  label: string;
+}
+
+export const NAV_SECTIONS: NavSection[] = [
+  { id: "home", label: "Home" },
+  { id: "bento", label: "Highlights" },
+  { id: "projects", label: "Projects" },
+  { id: "certifications", label: "Certificates" },
+];
+
+interface NavbarProps {
+  activeSection: string;
+  onOpenPalette: () => void;
+}
+
+export function Navbar({ activeSection, onOpenPalette }: NavbarProps) {
+  const [scrolled, setScrolled] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 280,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
   useEffect(() => {
-    // Restore saved theme class on mount without triggering React state updates.
-    if (window.localStorage.getItem("theme") === "dark") {
-      document.documentElement.classList.add("dark");
-    }
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const toggleTheme = () => {
     const nextDark = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", nextDark);
-    window.localStorage.setItem("theme", nextDark ? "dark" : "light");
+    try {
+      window.localStorage.setItem("portfolio-theme", nextDark ? "dark" : "light");
+    } catch {
+      // Ignore storage errors in restricted browsing contexts.
+    }
   };
 
   return (
-    <header className="mx-auto flex max-w-5xl items-center justify-between px-5 py-6 sm:px-8">
-      <a
-        href="#top"
-        className="font-display text-base font-semibold tracking-tight text-[#0F172A] dark:text-[#F4F4F4]"
-      >
-        {PROFILE.name}
-      </a>
+    <header
+      className={`sticky top-0 z-40 transition-colors duration-ui ease-standard ${
+        scrolled
+          ? "border-b border-border bg-bg/80 backdrop-blur-md"
+          : "border-b border-transparent bg-bg/60 backdrop-blur-md"
+      }`}
+    >
+      {/* Top 2px scroll-progress bar */}
+      <motion.div
+        aria-hidden="true"
+        style={{
+          scaleX: reduceMotion ? scrollYProgress : smoothProgress,
+        }}
+        className="h-[2px] w-full origin-left bg-accent"
+      />
 
-      <nav aria-label="Primary" className="flex items-center gap-4 sm:gap-6">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 py-3 md:px-8 lg:px-12">
         <a
-          href="#projects"
-          className="text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#22D3EE]"
+          href="#home"
+          className="inline-flex min-h-[44px] items-center text-16 font-semibold tracking-[-0.02em] text-text"
         >
-          Work
-        </a>
-        <a
-          href="#about"
-          className="hidden text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A] sm:inline dark:text-[#94A3B8] dark:hover:text-[#22D3EE]"
-        >
-          About
-        </a>
-        <a
-          href="#certificates"
-          className="text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#22D3EE]"
-        >
-          Certificates
-        </a>
-        <a
-          href="#contact"
-          className="hidden text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A] sm:inline dark:text-[#94A3B8] dark:hover:text-[#22D3EE]"
-        >
-          Contact
+          {PROFILE.name}
         </a>
 
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label="Toggle color theme"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#0F172A] shadow-xs transition-colors hover:border-[#CBD5E1] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#22D3EE] dark:hover:border-[#22D3EE]/50"
+        <nav
+          aria-label="Primary"
+          className="hidden items-center gap-2 md:flex"
         >
-          <Moon className="h-4 w-4 dark:hidden" />
-          <Sun className="hidden h-4 w-4 dark:block" />
-        </button>
-      </nav>
+          {NAV_SECTIONS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`relative inline-flex min-h-[44px] items-center px-3 text-14 font-medium transition-colors duration-micro ${
+                  isActive ? "text-text" : "text-text-2 hover:text-text"
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute right-3 bottom-2 left-3 h-[2px] rounded-pill bg-accent"
+                  />
+                )}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            aria-label="Open Command Palette"
+            className="hidden min-h-[44px] items-center gap-2 rounded-pill border border-border bg-surface px-4 text-12 font-medium text-text-2 transition-all duration-micro ease-standard hover:border-border-strong hover:text-text active:scale-[0.98] md:inline-flex"
+          >
+            <Command className="h-4 w-4 text-accent" strokeWidth={1.5} />
+            <span className="font-mono">K</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle light and dark theme"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-pill border border-border bg-surface text-text transition-all duration-micro ease-standard hover:border-border-strong active:scale-[0.98]"
+          >
+            <Sun className="hidden h-4 w-4 dark:block" strokeWidth={1.5} />
+            <Moon className="h-4 w-4 dark:hidden" strokeWidth={1.5} />
+          </button>
+        </div>
+      </div>
     </header>
   );
 }
