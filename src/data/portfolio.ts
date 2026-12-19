@@ -103,6 +103,7 @@ export const PROJECTS: ProjectItem[] = [
     built:
       "A clean repository of accepted LeetCode solutions in C++17 and Python 3, paired with complexity metadata, optimization notes, and automated GitHub CI checks.",
     stack: ["C++17", "Python 3", "GitHub CI", "DSA"],
+    imagePath: "/projects/leetcode-journey.png",
     imageAlt: "Screenshot of the Leetcode-Journey repository",
     githubUrl: "https://github.com/DevInCode-pro/Leetcode-Journey",
   },
@@ -127,6 +128,7 @@ export const PROJECTS: ProjectItem[] = [
     built:
       "A working hardware prototype using a proximity sensor and microcontroller-driven lid actuator for hands-free waste disposal.",
     stack: ["IoT Hardware", "Proximity Sensor", "Microcontroller"],
+    imagePath: "/projects/smart-dustbin.jpg",
     imageAlt: "Photo of the Smart Dustbin IoT hardware prototype",
   },
 ];

@@ -80,7 +80,11 @@ function ProjectSplitRow({
               alt={project.imageAlt}
               fill
               sizes="(max-width: 1024px) 100vw, 560px"
-              className={`object-cover transition-opacity duration-ui ${
+              className={`${
+                project.id === "leetcode-journey"
+                  ? "bg-white object-contain p-6"
+                  : "object-cover"
+              } transition-opacity duration-ui ${
                 imageLoaded ? "opacity-100" : "opacity-0"
               }`}
               onLoad={() => setImageLoaded(true)}
