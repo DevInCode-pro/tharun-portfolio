@@ -83,6 +83,8 @@ function ProjectSplitRow({
               className={`${
                 project.id === "leetcode-journey"
                   ? "bg-white object-contain p-6"
+                  : project.id === "smart-dustbin"
+                  ? "bg-surface-2 object-contain p-2"
                   : "object-cover"
               } transition-opacity duration-ui ${
                 imageLoaded ? "opacity-100" : "opacity-0"
