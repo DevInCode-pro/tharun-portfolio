@@ -1,44 +1,83 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { PROFILE } from "@/data/portfolio";
 import "./globals.css";
 
-// Display font for headings
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
-// Clean body font
-const inter = Inter({
-  variable: "--font-inter",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
-// Monospace font reserved strictly for tiny labels and metadata tags
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-});
+const SITE_URL = "https://tharun-portfolio-theta.vercel.app";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0B" },
+    { media: "(prefers-color-scheme: light)", color: "#FAFAF9" },
+  ],
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tharun-portfolio.vercel.app"),
-  title: "Tharun Dev D — Student Developer Portfolio",
-  description:
-    "CS-adjacent B.Tech AI & Data Science student at CIT Chennai, into algorithms, IoT hardware, and AI. LeetCode Knight (2,064 rating, Top 1.89%).",
+  metadataBase: new URL(SITE_URL),
+  title: `${PROFILE.name} — Portfolio`,
+  description: PROFILE.heroSubtitle,
   openGraph: {
-    title: "Tharun Dev D — Student Developer Portfolio",
-    description:
-      "CS-adjacent student at CIT Chennai, into algorithms, IoT, and AI. Looking for internships and collabs.",
+    title: `${PROFILE.name} — Portfolio`,
+    description: PROFILE.heroSubtitle,
+    url: SITE_URL,
+    siteName: PROFILE.name,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tharun Dev D — Student Developer Portfolio",
-    description:
-      "CS-adjacent student at CIT Chennai, into algorithms, IoT, and AI.",
+    title: `${PROFILE.name} — Portfolio`,
+    description: PROFILE.heroSubtitle,
   },
 };
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: PROFILE.name,
+  email: `mailto:${PROFILE.email}`,
+  url: SITE_URL,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: PROFILE.location,
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: PROFILE.education.institution,
+  },
+  sameAs: [PROFILE.links.github, PROFILE.links.linkedin, PROFILE.links.leetcode],
+  knowsAbout: ["C++17", "Python 3", "SQL", "Git", "GitHub", ...PROFILE.exploring],
+};
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('portfolio-theme');
+    if (saved === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -49,10 +88,29 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bricolage.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full`}
     >
-      <body className="min-h-full bg-[#FAFAF7] text-[#0F172A] transition-colors duration-200 dark:bg-[#0F172A] dark:text-[#F4F4F4]">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+      </head>
+      <body className="min-h-full bg-bg text-text antialiased">
+        <a
+          href="#home"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-pill focus:bg-accent focus:px-4 focus:py-2 focus:text-14 focus:font-medium focus:text-white"
+        >
+          Skip to content
+        </a>
         {children}
+        {process.env.NEXT_PUBLIC_VERCEL_ENV ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
       </body>
     </html>
   );

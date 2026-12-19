@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { PROFILE } from "@/data/portfolio";
 
 export const size = {
   width: 1200,
@@ -7,7 +8,6 @@ export const size = {
 
 export const contentType = "image/png";
 
-// Generates the Open Graph social preview card dynamically.
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
@@ -18,10 +18,11 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#F4F4F4",
-          color: "#0F172A",
+          backgroundColor: "#0A0A0B",
+          color: "#EDEDEF",
           padding: "72px",
           fontFamily: "system-ui, sans-serif",
+          position: "relative",
         }}
       >
         <div
@@ -33,49 +34,50 @@ export default function OpenGraphImage() {
         >
           <span
             style={{
-              fontSize: 24,
-              fontWeight: 600,
-              color: "#64748B",
+              fontSize: 20,
+              fontWeight: 500,
+              color: "#A1A1A8",
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
             }}
           >
-            tharundev.dev · CIT Chennai
+            {PROFILE.location}
           </span>
           <span
             style={{
-              fontSize: 20,
-              fontWeight: 600,
-              color: "#0F172A",
-              border: "2px solid #CBD5E1",
+              fontSize: 18,
+              fontWeight: 500,
+              color: "#EDEDEF",
+              border: "1px solid rgba(255,255,255,0.16)",
               borderRadius: 999,
               padding: "10px 22px",
-              backgroundColor: "#FFFFFF",
+              backgroundColor: "#111113",
             }}
           >
-            LeetCode 2,064 · Top 1.89%
+            2,064 · Top 1.89% · 50+ days
           </span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div
             style={{
-              fontSize: 72,
-              fontWeight: 700,
-              lineHeight: 1.08,
-              letterSpacing: "-0.03em",
+              fontSize: 76,
+              fontWeight: 600,
+              lineHeight: 1.05,
+              letterSpacing: "-0.04em",
             }}
           >
-            Hey, I&apos;m Tharun.
+            {PROFILE.name}
           </div>
           <div
             style={{
-              fontSize: 34,
-              color: "#475569",
+              fontSize: 30,
+              color: "#A1A1A8",
               maxWidth: 920,
-              lineHeight: 1.35,
+              lineHeight: 1.4,
             }}
           >
-            CS-adjacent student at CIT Chennai, into algorithms, IoT, and AI.
-            Looking for internships and collabs.
+            {PROFILE.heroSubtitle}
           </div>
         </div>
 
@@ -84,8 +86,8 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             gap: 16,
-            fontSize: 22,
-            color: "#64748B",
+            fontSize: 20,
+            color: "#8B8B94",
           }}
         >
           <span>C++17</span>
@@ -94,9 +96,9 @@ export default function OpenGraphImage() {
           <span>·</span>
           <span>SQL</span>
           <span>·</span>
-          <span>IoT Hardware</span>
+          <span>Git</span>
           <span>·</span>
-          <span>Cloud &amp; AI</span>
+          <span>GitHub</span>
         </div>
       </div>
     ),

@@ -1,17 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#0F172A" />
+  <rect width="64" height="64" rx="16" fill="#0A0A0B" />
+  <rect
+    x="1.5"
+    y="1.5"
+    width="61"
+    height="61"
+    rx="14.5"
+    fill="none"
+    stroke="rgba(255,255,255,0.12)"
+    stroke-width="1.5"
+  />
   <text
     x="50%"
     y="53%"
     dominant-baseline="middle"
     text-anchor="middle"
-    fill="#F4F4F4"
+    fill="#EDEDEF"
     font-family="system-ui, -apple-system, sans-serif"
-    font-weight="700"
-    font-size="26"
+    font-weight="600"
+    font-size="24"
     letter-spacing="-1"
   >
     TD
   </text>
-  <circle cx="49" cy="17" r="4" fill="#22D3EE" />
+  <circle cx="49" cy="17" r="4" fill="#5B8CFF" />
 </svg>
