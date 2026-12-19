@@ -28,7 +28,7 @@ interface HeroSectionProps {
   onCopyEmail: () => void;
 }
 
-const LINE_ONE_WORDS = ["Hey,", "I'm", "Tharun"];
+const LINE_ONE_WORDS = ["Hey,", "I'm", "Tharun", "Dev"];
 
 export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
   const [wordIndex, setWordIndex] = useState(0);
@@ -190,7 +190,7 @@ export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
 
               <a
                 href={PROFILE.resumePath}
-                download="Tharun_Dev_D_Resume.pdf"
+                download="Tharun_Dev_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-pill border border-border bg-surface px-5 text-14 font-medium text-text transition-all duration-micro ease-standard hover:border-border-strong active:scale-[0.98]"

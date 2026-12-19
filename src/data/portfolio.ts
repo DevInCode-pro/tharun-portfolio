@@ -1,4 +1,4 @@
-// Centralized portfolio data for Tharun Dev D.
+// Centralized portfolio data for Tharun Dev.
 // Edit any text, link, project, or certificate here without touching UI components.
 
 export type CertificateCategory =
@@ -34,8 +34,8 @@ export interface ProjectItem {
 }
 
 export const PROFILE = {
-  name: "Tharun Dev D",
-  firstName: "Tharun",
+  name: "Tharun Dev",
+  firstName: "Tharun Dev",
   avatarPath: "/avatar.png",
   rotatingWords: ["solve", "build", "break", "ship"],
   heroSubtitle:

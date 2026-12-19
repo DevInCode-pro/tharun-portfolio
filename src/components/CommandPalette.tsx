@@ -189,7 +189,7 @@ export function CommandPalette({
         run: () => {
           const a = document.createElement("a");
           a.href = PROFILE.resumePath;
-          a.download = "Tharun_Dev_D_Resume.pdf";
+          a.download = "Tharun_Dev_Resume.pdf";
           a.target = "_blank";
           a.rel = "noopener noreferrer";
           a.click();

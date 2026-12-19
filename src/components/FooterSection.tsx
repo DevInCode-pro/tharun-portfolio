@@ -194,7 +194,7 @@ export function FooterSection({
               <li>
                 <a
                   href={PROFILE.resumePath}
-                  download="Tharun_Dev_D_Resume.pdf"
+                  download="Tharun_Dev_Resume.pdf"
                   className="hover:text-text"
                 >
                   Resume
