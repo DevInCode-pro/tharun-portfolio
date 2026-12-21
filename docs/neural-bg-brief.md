@@ -48,5 +48,9 @@ For a B.Tech AI & Data Science student portfolio, a sparse, architecturally accu
   2. Unified the signal accent with deep indigo (`#3B66E0` light / `#5B8CFF` dark), lowered resting opacity (`0.24` nodes / `0.085` edges on light), and increased signal contrast during rare pulses (`4.2s` period) and scroll waves.
   3. Adjusted `endFadeStart: 0.65` -> `endFadeEnd: 0.90` so Contact & Footer sit completely clean at 90%–100% on both desktop and mobile, added edge-free radial light scrims (`bg-bg/85 blur-xl`) behind unbacked section headers, and raised `AiTwinWidget` on mobile (`bottom-24`).
 
-### Round 2 Critique (Post-Refinement Verification)
-*(To be completed after second round of visual & contrast verification.)*
+### Round 2 Critique (Post-Refinement Verification — 1440px, 768px, 375px)
+- **Visual bar check (`1440x900` Light & Dark, `768x1024`, `375x812`):**
+  1. **Near-camera artifacts eliminated:** Thin weighted hairlines and crisp geometric nodes no longer swell or cross harshly behind `HIGHLIGHTS`, `SELECTED WORK`, or `CERTIFICATES` headers at any scroll position (`0%`, `25%`, `50%`, `75%`, `100%`).
+  2. **Unified palette:** Deep indigo (`#3B66E0` on `#FAFAF9` light, `#5B8CFF` on `#0A0A0B` dark) pulses harmonize with buttons, metrics, and category labels without competing hues.
+  3. **Clean resolution at Footer & Mobile Clearance:** At `100%` scroll on both `1440px` and `375px`, the network resolves and fades out completely (`endFadeEnd: 0.90`), leaving the Contact CTA and footer links clean. Mobile `Ask AI Twin` (`y=672..716`) clears `Mobile navigation` (`y=746..800`) cleanly by `30px`, with `0` horizontal overflow across `375px`, `768px`, and `1440px` and `0` console errors.
+- **Note observed:** Instant programmatic `window.scrollTo` jumps past intermediate sections can skip Framer Motion `whileInView` triggers on `#bento`/`#about` until scrolled into view normally; smooth/wheel scrolling triggers all section reveals cleanly.
