@@ -78,7 +78,7 @@ export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
       {/* Faint masked hero grid */}
       <div
         aria-hidden="true"
-        className="hero-grid-bg pointer-events-none absolute inset-0 opacity-60"
+        className="hero-grid-bg pointer-events-none absolute inset-0 opacity-25"
       />
 
       {/* Subtle radial accent glow with parallax */}
@@ -96,7 +96,11 @@ export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
           className="grid grid-cols-4 items-center gap-8 lg:grid-cols-12 lg:gap-12"
         >
           {/* Left: Giant display headline + subtitle + CTAs */}
-          <div className="col-span-4 space-y-6 lg:col-span-8">
+          <div className="relative col-span-4 space-y-6 lg:col-span-8">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 -z-10 rounded-panel bg-bg/70 blur-xl"
+            />
             <motion.p
               variants={reduceMotion ? undefined : heroWordReveal}
               className="font-mono text-12 font-medium uppercase tracking-[0.08em] text-text-3"
@@ -263,7 +267,7 @@ export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
             variants={reduceMotion ? undefined : heroWordReveal}
             className="col-span-4 lg:col-span-4"
           >
-            <div className="flex flex-col items-center rounded-card border border-border bg-surface p-8 text-center card-depth">
+            <div className="flex flex-col items-center rounded-card border border-border bg-surface p-8 text-center backdrop-blur-sm card-depth">
               <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-card border border-border bg-surface-2">
                 {PROFILE.avatarPath && !avatarFailed ? (
                   <Image

@@ -28,8 +28,12 @@ export function AboutSection() {
       >
         <motion.div
           variants={reduceMotion ? undefined : revealUp}
-          className="col-span-4 space-y-6 lg:col-span-7"
+          className="relative col-span-4 space-y-6 lg:col-span-7"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-4 -z-10 rounded-panel bg-bg/75 blur-lg"
+          />
           <p className="font-mono text-12 uppercase tracking-[0.08em] text-text-3">
             About
           </p>
@@ -64,7 +68,7 @@ export function AboutSection() {
           variants={reduceMotion ? undefined : revealUp}
           className="col-span-4 space-y-6 lg:col-span-5"
         >
-          <div className="rounded-card border border-border bg-surface p-6 card-depth">
+          <div className="rounded-card border border-border bg-surface p-6 backdrop-blur-sm card-depth">
             <p className="font-mono text-12 uppercase tracking-[0.08em] text-text-3">
               Currently exploring
             </p>
@@ -78,7 +82,7 @@ export function AboutSection() {
             </ul>
           </div>
 
-          <div className="rounded-card border border-border bg-surface p-6 card-depth">
+          <div className="rounded-card border border-border bg-surface p-6 backdrop-blur-sm card-depth">
             <p className="font-mono text-12 uppercase tracking-[0.08em] text-text-3">
               Tools I work with
             </p>

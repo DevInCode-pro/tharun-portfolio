@@ -76,7 +76,7 @@ export function CertificationsSection() {
           <div
             role="tablist"
             aria-label="Filter certificates"
-            className="inline-flex flex-wrap gap-1 rounded-pill border border-border bg-surface p-1 card-depth"
+            className="inline-flex flex-wrap gap-1 rounded-pill border border-border bg-surface p-1 backdrop-blur-sm card-depth"
           >
             {FILTER_OPTIONS.map((option) => {
               const active = filter === option;
@@ -115,7 +115,7 @@ export function CertificationsSection() {
             duration: MOTION_TOKENS.duration.ui,
             ease: MOTION_TOKENS.ease,
           }}
-          className="overflow-hidden rounded-card border border-border bg-surface card-depth"
+          className="overflow-hidden rounded-card border border-border bg-surface backdrop-blur-sm card-depth"
         >
           <AnimatePresence initial={false} mode="popLayout">
             <ul className="divide-y divide-border" role="tabpanel">

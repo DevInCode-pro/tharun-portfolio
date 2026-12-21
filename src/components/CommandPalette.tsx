@@ -87,7 +87,7 @@ export function CommandPalette({
           : mode === "dark";
       document.documentElement.classList.toggle("dark", nextDark);
       try {
-        window.localStorage.setItem("portfolio-theme", nextDark ? "dark" : "light");
+        window.localStorage.setItem("neural-theme", nextDark ? "dark" : "light");
       } catch {
         // Ignore storage errors.
       }

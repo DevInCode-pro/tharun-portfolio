@@ -7,13 +7,13 @@
 :root {
   color-scheme: light;
   --bg: #fafaf9;
-  --surface: #ffffff;
-  --surface-2: #f4f4f2;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-2: rgba(244, 244, 242, 0.86);
   --border: rgba(0, 0, 0, 0.08);
   --border-strong: rgba(0, 0, 0, 0.16);
   --text: #111113;
-  --text-2: #55555c;
-  --text-3: #64646c;
+  --text-2: #4a4a52;
+  --text-3: #595962;
   --accent: #3b66e0;
   --accent-soft: rgba(91, 140, 255, 0.12);
   --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.6);
@@ -28,8 +28,8 @@
 .dark {
   color-scheme: dark;
   --bg: #0a0a0b;
-  --surface: #111113;
-  --surface-2: #17171a;
+  --surface: rgba(17, 17, 19, 0.84);
+  --surface-2: rgba(23, 23, 26, 0.86);
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
   --text: #ededef;
@@ -62,7 +62,7 @@ html {
 }
 
 body {
-  background-color: var(--bg);
+  background-color: transparent;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;

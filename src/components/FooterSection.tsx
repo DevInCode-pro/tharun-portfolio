@@ -43,7 +43,7 @@ export function FooterSection({
         {/* Large centered closing CTA */}
         <motion.div
           variants={reduceMotion ? undefined : revealUp}
-          className="flex flex-col items-center rounded-panel border border-border bg-surface px-6 py-16 text-center card-depth md:px-12"
+          className="flex flex-col items-center rounded-panel border border-border bg-surface px-6 py-16 text-center backdrop-blur-sm card-depth md:px-12"
         >
           <p className="font-mono text-12 uppercase tracking-[0.08em] text-text-3">
             Contact

@@ -43,7 +43,7 @@ export function Navbar({ activeSection, onOpenPalette }: NavbarProps) {
     const nextDark = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", nextDark);
     try {
-      window.localStorage.setItem("portfolio-theme", nextDark ? "dark" : "light");
+      window.localStorage.setItem("neural-theme", nextDark ? "dark" : "light");
     } catch {
       // Ignore storage errors in restricted browsing contexts.
     }

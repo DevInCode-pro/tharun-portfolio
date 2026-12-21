@@ -58,7 +58,7 @@ export function SpotlightCard({
           : undefined
       }
       className={cn(
-        "group relative overflow-hidden rounded-card border border-border bg-surface card-depth transition-colors duration-ui ease-standard hover:border-border-strong",
+        "group relative overflow-hidden rounded-card border border-border bg-surface backdrop-blur-sm card-depth transition-colors duration-ui ease-standard hover:border-border-strong",
         className
       )}
       {...props}

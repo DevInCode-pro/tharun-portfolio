@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { NeuralBackground } from "@/components/background/NeuralBackground";
 import { PROFILE } from "@/data/portfolio";
 import "./globals.css";
 
@@ -69,11 +70,11 @@ const personJsonLd = {
 const themeInitScript = `
 (function() {
   try {
-    var saved = localStorage.getItem('portfolio-theme');
-    if (saved === 'light') {
-      document.documentElement.classList.remove('dark');
-    } else {
+    var saved = localStorage.getItem('neural-theme');
+    if (saved === 'dark') {
       document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
     }
   } catch (e) {}
 })();
@@ -88,7 +89,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
@@ -97,7 +98,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="min-h-full bg-bg text-text antialiased">
+      <body className="min-h-full text-text antialiased">
+        <NeuralBackground />
         <a
           href="#home"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-pill focus:bg-accent focus:px-4 focus:py-2 focus:text-14 focus:font-medium focus:text-white"

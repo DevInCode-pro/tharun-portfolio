@@ -59,7 +59,7 @@ function ProjectSplitRow({
   return (
     <motion.article
       variants={reduceMotion ? undefined : revealUp}
-      className="grid grid-cols-4 items-center gap-6 rounded-panel border border-border bg-surface p-4 card-depth transition-colors duration-ui ease-standard hover:border-border-strong md:p-6 lg:grid-cols-12 lg:gap-12 lg:p-8"
+      className="grid grid-cols-4 items-center gap-6 rounded-panel border border-border bg-surface p-4 backdrop-blur-sm card-depth transition-colors duration-ui ease-standard hover:border-border-strong md:p-6 lg:grid-cols-12 lg:gap-12 lg:p-8"
     >
       {/* Consistent 16:10 media slot (always first on mobile, alternating on desktop) */}
       <div

@@ -84,7 +84,7 @@ export function PortfolioShell() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-bg text-text">
+    <div className="relative min-h-screen bg-transparent text-text">
       {/* Subtle 3% static grain overlay */}
       <div
         aria-hidden="true"
