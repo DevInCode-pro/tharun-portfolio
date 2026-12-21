@@ -99,7 +99,7 @@ export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
           <div className="relative col-span-4 space-y-6 lg:col-span-8">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-6 -z-10 rounded-panel bg-bg/70 blur-xl"
+              className="pointer-events-none absolute -inset-8 -z-10 rounded-panel bg-bg/85 blur-2xl"
             />
             <motion.p
               variants={reduceMotion ? undefined : heroWordReveal}

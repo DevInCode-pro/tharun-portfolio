@@ -165,7 +165,14 @@ export function ProjectsSection() {
         viewport={DEFAULT_VIEWPORT}
         className="space-y-12"
       >
-        <motion.div variants={reduceMotion ? undefined : revealUp} className="space-y-3">
+        <motion.div
+          variants={reduceMotion ? undefined : revealUp}
+          className="relative inline-block space-y-3"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-4 -z-10 rounded-panel bg-bg/85 blur-xl"
+          />
           <p className="font-mono text-12 uppercase tracking-[0.08em] text-text-3">
             Selected work
           </p>

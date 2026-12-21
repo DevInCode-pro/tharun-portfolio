@@ -60,7 +60,11 @@ export function CertificationsSection() {
           variants={reduceMotion ? undefined : revealUp}
           className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
         >
-          <div className="space-y-3">
+          <div className="relative space-y-3">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-4 -z-10 rounded-panel bg-bg/85 blur-xl"
+            />
             <p className="font-mono text-12 uppercase tracking-[0.08em] text-text-3">
               Certificates
             </p>

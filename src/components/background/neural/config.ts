@@ -39,36 +39,39 @@ export const NEURAL_CONFIG = {
 
   // Idle breathing and rare forward signal pulses.
   motion: {
-    breathSpeed: 0.35,
-    breathAmplitude: 0.09,
-    pulsePeriodSec: 4.8, // Time between idle signal waves
-    pulseDurationSec: 2.6, // How long one pulse takes to cross a connection
+    breathSpeed: 0.32,
+    breathAmplitude: 0.07,
+    pulsePeriodSec: 4.2, // Time between idle signal waves
+    pulseDurationSec: 2.5, // How long one pulse takes to cross a connection
   },
 
   // Depth fog & fade-out near bottom of page so footer/contact stay clean.
   depth: {
-    fogNear: 7.0,
+    nearFadeStart: 3.8, // Edges/nodes closer than this fade out smoothly (no thick foreground bars)
+    nearFadeEnd: 8.0,
+    fogNear: 8.5,
     fogFar: 28.0,
-    endFadeStart: 0.72, // Scroll progress (0..1) where the network gently fades out
+    endFadeStart: 0.65, // Scroll progress (0..1) where the network begins fading out
+    endFadeEnd: 0.9, // Fully resolved before footer/contact at 90%-100%
   },
 
-  // Palette: very low resting contrast on #FAFAF9 warm off-white; deep teal for rare pulses.
+  // Palette: very low resting contrast on #FAFAF9 warm off-white; deep indigo aligned with UI accent.
   palette: {
     light: {
       pageBg: "#FAFAF9",
-      nodeBase: "#3F3F46", // Refined graphite
-      edgeBase: "#52525B", // Soft ink-gray
-      accent: "#0F766E", // Deep teal reserved for activation & pulses
-      nodeRestOpacity: 0.34,
-      edgeRestOpacity: 0.14,
+      nodeBase: "#52525B", // Refined graphite
+      edgeBase: "#71717A", // Soft hairline slate
+      accent: "#3B66E0", // Deep indigo matching UI accent
+      nodeRestOpacity: 0.24,
+      edgeRestOpacity: 0.085,
     },
     dark: {
       pageBg: "#0A0A0B",
       nodeBase: "#A1A1A8",
       edgeBase: "#71717A",
-      accent: "#2DD4BF", // Muted bright teal on dark ground
-      nodeRestOpacity: 0.32,
-      edgeRestOpacity: 0.14,
+      accent: "#5B8CFF", // Crisp indigo matching dark UI accent
+      nodeRestOpacity: 0.28,
+      edgeRestOpacity: 0.1,
     },
   },
 } as const;

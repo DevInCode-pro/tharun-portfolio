@@ -121,7 +121,7 @@ export function AiTwinWidget({ open, onToggle }: AiTwinWidgetProps) {
   };
 
   return (
-    <div className="fixed right-4 bottom-20 z-40 md:right-6 md:bottom-6">
+    <div className="fixed right-4 bottom-24 z-40 md:right-6 md:bottom-6">
       <AnimatePresence>
         {open && (
           <motion.div

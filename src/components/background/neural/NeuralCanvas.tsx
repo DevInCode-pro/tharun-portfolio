@@ -130,6 +130,8 @@ export default function NeuralCanvas({
     const nodeUniforms = {
       uTime: { value: reducedMotion ? 1.2 : 0 },
       uScroll: { value: 0 },
+      uNearFadeStart: { value: NEURAL_CONFIG.depth.nearFadeStart },
+      uNearFadeEnd: { value: NEURAL_CONFIG.depth.nearFadeEnd },
       uFogNear: { value: NEURAL_CONFIG.depth.fogNear },
       uFogFar: { value: NEURAL_CONFIG.depth.fogFar },
       uBreathSpeed: { value: NEURAL_CONFIG.motion.breathSpeed },
@@ -200,6 +202,8 @@ export default function NeuralCanvas({
     const edgeUniforms = {
       uTime: { value: reducedMotion ? 1.2 : 0 },
       uScroll: { value: 0 },
+      uNearFadeStart: { value: NEURAL_CONFIG.depth.nearFadeStart },
+      uNearFadeEnd: { value: NEURAL_CONFIG.depth.nearFadeEnd },
       uFogNear: { value: NEURAL_CONFIG.depth.fogNear },
       uFogFar: { value: NEURAL_CONFIG.depth.fogFar },
       uPulsePeriod: { value: NEURAL_CONFIG.motion.pulsePeriodSec },
@@ -244,8 +248,8 @@ export default function NeuralCanvas({
       midVec.addVectors(startVec, endVec).multiplyScalar(0.5);
       quat.setFromUnitVectors(upVec, dirVec);
 
-      // Connection weight drives cylinder thickness directly.
-      const radius = 0.008 + e.weight * 0.014;
+      // Connection weight drives fine hairline thickness directly.
+      const radius = 0.004 + e.weight * 0.0075;
       scaleVec.set(radius, len, radius);
       mat4.compose(midVec, quat, scaleVec);
       edgeMesh.setMatrixAt(i, mat4);
@@ -300,7 +304,12 @@ export default function NeuralCanvas({
 
       // Gentle end-of-page fade so footer and contact remain crisp.
       const endFade =
-        1 - smoothstep(NEURAL_CONFIG.depth.endFadeStart, 1.0, p);
+        1 -
+        smoothstep(
+          NEURAL_CONFIG.depth.endFadeStart,
+          NEURAL_CONFIG.depth.endFadeEnd,
+          p
+        );
 
       nodeUniforms.uTime.value = elapsedSec;
       nodeUniforms.uScroll.value = p;
